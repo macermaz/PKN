@@ -1,0 +1,41 @@
+{
+  "name": "PSYKAT Case Generator",
+  "nodes": [
+    {
+      "parameters": { "path": "new-case" },
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "functionCode": "const cases = [\n  {\n    id: 'd001',\n    name: 'Lucía',\n    disorder: 'Trastorno Depresivo Mayor',\n    personality: 'Colaboradora',\n    initialText: 'Doctora, últimamente me cuesta levantarme. Todo me parece gris.',\n    symptoms: ['fatiga', 'anhedonia', 'insomnio'],\n    tests: ['Beck', 'HAM-D']\n  },\n  {\n    id: 'd002',\n    name: 'Carlos',\n    disorder: 'TAG',\n    personality: 'Reservado',\n    initialText: 'Llevo meses preocupándome por todo, incluso por cosas pequeñas.',\n    symptoms: ['preocupación excesiva', 'irritabilidad', 'tensión muscular'],\n    tests: ['GAD-7', 'STAI']\n  },\n  {\n    id: 'd003',\n    name: 'Sara',\n    disorder: 'Trastorno de Pánico',\n    personality: 'Colaboradora',\n    initialText: 'De repente me dan ataques de miedo, sudor y siento que me muero.',\n    symptoms: ['taquicardia', 'miedo intenso', 'sensación de ahogo'],\n    tests: ['PDSS', 'ASI-3']\n  },\n  {\n    id: 'd004',\n    name: 'Javier',\n    disorder: 'Fobia Social',\n    personality: 'Ocultista',\n    initialText: 'No voy a reuniones, me sudan las manos solo pensarlo.',\n    symptoms: ['miedo al rechazo', 'evitación', 'sudoración'],\n    tests: ['LSAS', 'SPIN']\n  },\n  {\n    id: 'd005',\n    name: 'Andrea',\n    disorder: 'TDAH',\n    personality: 'Reservado',\n    initialText: 'No consigo concentrarme, olvido todo y acabo tareas a medias.',\n    symptoms: ['distracción', 'impulsividad', 'olvido frecuente'],\n    tests: ['CAARS', 'ASRS']\n  },\n  {\n    id: 'd006',\n    name: 'Miguel',\n    disorder: 'TOC',\n    personality: 'Colaboradora',\n    initialText: 'Debo comprobar la puerta 7 veces o algo malo pasará.',\n    symptoms: ['obsesiones', 'compulsiones', 'dudas patológicas'],\n    tests: ['Y-BOCS', 'OCI-R']\n  },\n  {\n    id: 'd007',\n    name: 'Laura',\n    disorder: 'TEPT',\n    personality: 'Ocultista',\n    initialText: 'Sigo viendo el accidente cuando cierro los ojos.',\n    symptoms: ['flashbacks', 'insomnio', 'hipervigilancia'],\n    tests: ['PCL-5', 'IES-R']\n  },\n  {\n    id: 'd008',\n    name: 'Rubén',\n    disorder: 'TLP',\n    personality: 'Compleja',\n    initialText: 'Un día te amo, al siguiente te odio y no sé por qué.',\n    symptoms: ['afecto inestable', 'miedo abandono', 'ira intensa'],\n    tests: ['PDQ-4+', 'MSI-BPD']\n  }\n];\nconst idx = Math.floor(Math.random() * cases.length);\nreturn cases[idx];"
+      },
+      "name": "RandomCase",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "responseCode": 200,
+        "options": {
+          "responseData": "={{ $json }}"
+        }
+      },
+      "name": "RespondToFrontend",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [750, 300]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [[{ "node": "RandomCase", "type": "main", "index": 0 }]]
+    },
+    "RandomCase": {
+      "main": [[{ "node": "RespondToFrontend", "type": "main", "index": 0 }]]
+    }
+  }
+}

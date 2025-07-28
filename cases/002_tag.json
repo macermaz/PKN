@@ -1,0 +1,11 @@
+{
+  "id": "002",
+  "name": "Carlos",
+  "mode": "Entrenamiento",
+  "disorder":"F41 Trastorno de Ansiedad Generalizada",
+  "personality": "Reservado",
+  "initialText": "Doctor, llevo meses preocupándome por todo, incluso por cosas pequeñas.",
+  "symptoms": ["preocupación excesiva", "irritabilidad", "tensión muscular"],
+  "tests": ["GAD-7", "STAI"],
+  "unlockableHints": ["familia", "trabajo"]
+}

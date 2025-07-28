@@ -1,0 +1,12 @@
+{
+  "id": "001",
+  "name": "Lucía",
+  "mode": "Entrenamiento",
+  "personality": "collaborative",
+  "initialText": "Doctora, últimamente me cuesta levantarme. Todo me parece gris.",
+  "symptoms": ["fatiga", "anhedonia", "insomnio"],
+  "disorder": "Trastorno Depresivo Mayor, episodio moderado",
+  "tests": ["Beck", "HAM-D"],
+  "unlockableHints": ["familia", "trabajo"],
+  "treatmentOptions": ["CBT", "ISRS", "Ejercicio"]
+}

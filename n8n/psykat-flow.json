@@ -1,0 +1,62 @@
+{
+  "name": "PSYKAT Chat Flow",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "ask",
+        "responseMode": "responseNode"
+      },
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:8080/completion",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "prompt": "={{ $json.prompt }}",
+          "max_tokens": 120,
+          "temperature": 0.7,
+          "stop": ["\\n", "Usuario:"]
+        }
+      },
+      "name": "LLM",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "functionCode": "return { response: $json.content?.trim() || '...' };"
+      },
+      "name": "FormatResponse",
+      "type": "n8n-nodes-base.function",
+      "position": [750, 300]
+    },
+    {
+      "parameters": {
+        "responseCode": 200,
+        "options": {
+          "responseData": "={{ $json }}"
+        }
+      },
+      "name": "RespondToFrontend",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [1000, 300]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [[{ "node": "LLM", "type": "main", "index": 0 }]]
+    },
+    "LLM": {
+      "main": [[{ "node": "FormatResponse", "type": "main", "index": 0 }]]
+    },
+    "FormatResponse": {
+      "main": [[{ "node": "RespondToFrontend", "type": "main", "index": 0 }]]
+    }
+  }
+}

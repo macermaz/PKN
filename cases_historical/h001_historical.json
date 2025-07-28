@@ -1,0 +1,9 @@
+{
+  "id": "h001_van_gogh",
+  "realName": "Vincent van Gogh",
+  "hiddenName": "Paciente del siglo XIX",
+  "era": "1800s",
+  "initialText": "Las campanas del pueblo me martillan la cabeza, doctor. Pinto para no caer.",
+  "symptoms": ["hipomanía", "depresión", "alcoholismo"],
+  "diagnosis": "Trastorno Bipolar + Abuso de alcohol"
+}

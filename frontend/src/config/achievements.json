@@ -1,0 +1,10 @@
+[
+  {
+    "id": "first_s",
+    "name": "Detective Depresión",
+    "description": "Diagnostica Trastorno Depresivo Mayor con nota S",
+    "icon": "🧠",
+    "type": "diagnostic",
+    "unlock": "skin_cosmic_01"
+  }
+]

@@ -1,0 +1,10 @@
+{
+"id":"003",
+"name":"Sara",
+"mode":"Entrenamiento",
+"disorder":"Trastorno de Pánico",
+"personality":"Colaboradora",
+"initialText":"De repente me dan ataques de miedo, sudor y siento que me muero.","symptoms":["taquicardia","miedo intenso","sensación de ahogo"],
+"tests":["PDSS","ASI-3"],
+"unlockableHints":["situaciones sociales","antecedentes"]
+,"treatmentOptions":["TCC","Medicamentos","Mindfulness"]}

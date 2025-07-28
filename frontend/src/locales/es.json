@@ -1,0 +1,11 @@
+{
+  "home": {
+    "title": "PSYKAT 2.0",
+    "newCase": "Nuevo caso",
+    "inbox": "Casos activos"
+  },
+  "consultation": {
+    "askPlaceholder": "Escribe tu pregunta...",
+    "questionsLeft": "Preguntas restantes"
+  }
+}

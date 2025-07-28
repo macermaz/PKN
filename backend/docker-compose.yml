@@ -1,0 +1,23 @@
+version: "3.8"
+services:
+  llama:
+    image: ghcr.io/ggerganov/llama.cpp:server
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./llama:/models
+    command: ["-m", "/models/Mopeyfied1.gguf", "--host", "0.0.0.0", "--port", "8080"]
+
+  n8n:
+    image: n8nio/n8n
+    ports:
+      - "5678:5678"
+    volumes:
+      - ./n8n:/root/.n8n
+
+  posthog:
+    image: posthog/posthog:latest
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=1

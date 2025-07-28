@@ -1,0 +1,61 @@
+{
+  "name": "PSYKAT Flow Completo",
+  "nodes": [
+    {
+      "parameters": { "path": "ask" },
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:8080/completion",
+        "body": {
+          "prompt": "={{ $json.prompt }}",
+          "max_tokens": 120,
+          "temperature": 0.7
+        },
+        "options": {}
+      },
+      "name": "LLM",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "functionCode": "const prompt = $json.prompt;\nconst response = $json.content;\nconst score = Math.floor(Math.random() * 100);\nreturn { prompt, response, score };"
+      },
+      "name": "Scoring",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [750, 300]
+    },
+    {
+      "parameters": {
+        "operation": "respondWithOptions",
+        "responseCode": 200,
+        "options": {
+          "responseData": "={{ $json }}"
+        }
+      },
+      "name": "Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1000, 300]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [[{ "node": "LLM", "type": "main", "index": 0 }]]
+    },
+    "LLM": {
+      "main": [[{ "node": "Scoring", "type": "main", "index": 0 }]]
+    },
+    "Scoring": {
+      "main": [[{ "node": "Response", "type": "main", "index": 0 }]]
+    }
+  }
+}
