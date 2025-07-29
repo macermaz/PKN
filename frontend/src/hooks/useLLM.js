@@ -13,22 +13,33 @@ export default function useLLM() {
     }
     abortControllerRef.current = new AbortController();
 
+    // Construir el prompt completo para el paciente
+    const fullPrompt = buildPatientPrompt(prompt, caseData);
+    
+    // Generar o recuperar sessionId
+    const sessionId = caseData.sessionId || `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+
     const payload = {
-      prompt,
-      personality: caseData?.personality || 'colaborativo',
-      symptoms: caseData?.symptoms || [],
-      disorder: caseData?.disorder || 'general'
+      prompt: fullPrompt,
+      sessionId: sessionId,
+      caseData: {
+        patientName: caseData.patientName,
+        disorder: caseData.disorder,
+        personality: caseData.personality,
+        symptoms: caseData.symptoms
+      }
     };
 
     try {
-      const res = await fetch(`${import.meta.env.VITE_N8N_WEBHOOK}/ask`, {
+      const res = await fetch('http://localhost:5678/webhook-test/ask', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json'
         },
         body: JSON.stringify(payload),
-        signal: abortControllerRef.current.signal
+        signal: abortControllerRef.current.signal,
+        timeout: 15000 // 15 segundos de timeout
       });
 
       if (!res.ok) {
@@ -36,13 +47,22 @@ export default function useLLM() {
       }
 
       const data = await res.json();
+      console.log('Respuesta n8n:', data);
 
-      // Validación manual
-      const response = typeof data.response === 'string' ? data.response.trim() : '...';
-      const score = Number.isInteger(data.score) ? Math.max(0, Math.min(100, data.score)) : 0;
-      const color = ['brown', 'green', 'blue', 'purple'].includes(data.color) ? data.color : 'brown';
+      // Extraer la respuesta
+      const response = data.response || data.content || '...';
+      
+      // Simular score y color por ahora (luego lo calcularás en n8n)
+      const score = data.score || Math.floor(Math.random() * 100);
+      const colors = ['brown', 'green', 'blue', 'purple'];
+      const color = data.color || colors[Math.floor(Math.random() * colors.length)];
 
-      return { response, score, color };
+      return { 
+        response: response.trim(), 
+        score, 
+        color,
+        sessionId: sessionId // Devolver el sessionId para guardarlo
+      };
 
     } catch (error) {
       if (error.name === 'AbortError') {
@@ -67,4 +87,18 @@ export default function useLLM() {
   };
 
   return { ask, loading };
+}
+
+// Función para construir el prompt del paciente
+function buildPatientPrompt(doctorQuestion, caseData) {
+  const personality = caseData.personality || 'colaborativo';
+  const symptoms = caseData.symptoms || [];
+  const disorder = caseData.disorder || 'TDAH, TOC,n Depresión';
+  
+  return `Eres un paciente con ${disorder}. Tu personalidad es ${personality}. Tus síntomas principales son: ${symptoms.join(', ')}.
+
+IMPORTANTE: Responde como un paciente real, no reveles tu diagnóstico, sé coherente con tus síntomas.
+
+Psicólogo: "${doctorQuestion}"
+Paciente:`;
 }

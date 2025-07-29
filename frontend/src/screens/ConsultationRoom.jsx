@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Send } from 'lucide-react';
+import useLLM from '../hooks/useLLM';
+import ChatBubble from '../components/ChatBubble';
 import cases from '../config/cases.json';
 
 export default function ConsultationRoom() {
@@ -8,11 +10,11 @@ export default function ConsultationRoom() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const mode = searchParams.get('mode') || 'entrenamiento';
+  const { ask, loading } = useLLM();
 
   const [messages, setMessages] = useState([]);
   const [questionCount, setQuestionCount] = useState(0);
   const [currentInput, setCurrentInput] = useState('');
-  const [loading, setLoading] = useState(false);
   const [caseData, setCaseData] = useState(null);
 
   useEffect(() => {
@@ -26,18 +28,36 @@ export default function ConsultationRoom() {
       setMessages(existingCase.messages || []);
       setQuestionCount(existingCase.questionCount || 0);
     } else {
-      // Nuevo caso
-      const randomCase = cases[Math.floor(Math.random() * cases.length)];
+      // Crear caso desde los archivos JSON
+      loadCaseFromFiles();
+    }
+  }, [id, mode]);
+
+  const loadCaseFromFiles = async () => {
+    try {
+      // Seleccionar caso aleatorio de la lista
+      const randomCaseFile = cases[Math.floor(Math.random() * cases.length)];
+      
+      // Cargar el archivo JSON del caso
+      const response = await fetch(`/cases/${randomCaseFile}.json`);
+      if (!response.ok) {
+        throw new Error('No se pudo cargar el caso');
+      }
+      const caseFileData = await response.json();
+      
       const newCaseData = {
         id,
         mode,
-        patientName: `Paciente ${Math.floor(Math.random() * 1000)}`,
-        disorder: "Por determinar",
+        patientName: caseFileData.name,
+        disorder: caseFileData.disorder,
+        personality: caseFileData.personality,
+        symptoms: caseFileData.symptoms,
         questionCount: 0,
         messages: [
           {
-            text: "Hola doctor, gracias por recibirme. Últimamente no me siento bien...",
+            text: caseFileData.initialText,
             isUser: false,
+            color: 'brown',
             timestamp: new Date().toISOString()
           }
         ]
@@ -47,10 +67,34 @@ export default function ConsultationRoom() {
       setMessages(newCaseData.messages);
       
       // Guardar en casos activos
+      const savedCases = JSON.parse(localStorage.getItem('activeCases') || '[]');
       const updatedCases = [...savedCases, newCaseData];
       localStorage.setItem('activeCases', JSON.stringify(updatedCases));
+      
+    } catch (error) {
+      console.error('Error loading case:', error);
+      // Fallback caso genérico
+      const fallbackCase = {
+        id,
+        mode,
+        patientName: `Paciente ${Math.floor(Math.random() * 1000)}`,
+        disorder: "Por determinar",
+        personality: "colaborativo",
+        symptoms: ["malestar general"],
+        questionCount: 0,
+        messages: [
+          {
+            text: "Hola doctor, gracias por recibirme. Últimamente no me siento bien...",
+            isUser: false,
+            color: 'brown',
+            timestamp: new Date().toISOString()
+          }
+        ]
+      };
+      setCaseData(fallbackCase);
+      setMessages(fallbackCase.messages);
     }
-  }, [id, mode]);
+  };
 
   const saveCase = (updatedCase) => {
     const savedCases = JSON.parse(localStorage.getItem('activeCases') || '[]');
@@ -62,7 +106,7 @@ export default function ConsultationRoom() {
   };
 
   const sendMessage = async () => {
-    if (!currentInput.trim() || questionCount >= 4) return;
+    if (!currentInput.trim() || questionCount >= 4 || loading) return;
 
     const userMessage = {
       text: currentInput,
@@ -72,14 +116,18 @@ export default function ConsultationRoom() {
 
     const newMessages = [...messages, userMessage];
     setMessages(newMessages);
+    const question = currentInput;
     setCurrentInput('');
-    setLoading(true);
 
-    // Simular respuesta del paciente (luego conectar con n8n)
-    setTimeout(() => {
+    try {
+      // Llamar a la IA con los datos del caso
+      const aiResponse = await ask(question, caseData);
+      
       const patientResponse = {
-        text: `Respuesta simulada a: "${currentInput}"`,
+        text: aiResponse.response,
         isUser: false,
+        color: aiResponse.color,
+        score: aiResponse.score,
         timestamp: new Date().toISOString()
       };
 
@@ -89,24 +137,39 @@ export default function ConsultationRoom() {
       const newQuestionCount = questionCount + 1;
       setQuestionCount(newQuestionCount);
 
-      // Actualizar caso guardado
+      // Actualizar caso guardado con sessionId
       const updatedCase = {
         ...caseData,
+        sessionId: aiResponse.sessionId || caseData.sessionId, // Guardar sessionId
         messages: finalMessages,
         questionCount: newQuestionCount
       };
       setCaseData(updatedCase);
       saveCase(updatedCase);
       
-      setLoading(false);
-    }, 1000);
+    } catch (error) {
+      console.error('Error sending message:', error);
+      // Agregar mensaje de error
+      const errorMessage = {
+        text: "Disculpa, hubo un problema de conexión. ¿Puedes intentar de nuevo?",
+        isUser: false,
+        color: 'brown',
+        timestamp: new Date().toISOString()
+      };
+      setMessages([...newMessages, errorMessage]);
+    }
   };
 
   const endSession = () => {
     navigate(`/post/${id}`);
   };
 
-  if (!caseData) return <div className="p-4">Cargando...</div>;
+  if (!caseData) return (
+    <div className="p-4 text-center">
+      <div className="animate-spin w-8 h-8 border-4 border-purple-600 border-t-transparent rounded-full mx-auto mb-4"></div>
+      <p>Cargando caso...</p>
+    </div>
+  );
 
   return (
     <div className="min-h-screen bg-gray-100 flex flex-col">
@@ -115,7 +178,7 @@ export default function ConsultationRoom() {
         <div className="flex items-center">
           <button
             onClick={() => navigate('/')}
-            className="mr-4 p-2 bg-gray-200 rounded-full"
+            className="mr-4 p-2 bg-gray-200 rounded-full hover:bg-gray-300 transition-colors"
           >
             <ArrowLeft size={20} />
           </button>
@@ -129,7 +192,7 @@ export default function ConsultationRoom() {
         {questionCount >= 4 && (
           <button
             onClick={endSession}
-            className="bg-green-600 text-white px-4 py-2 rounded-lg text-sm"
+            className="bg-green-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-green-700 transition-colors"
           >
             Finalizar
           </button>
@@ -140,7 +203,7 @@ export default function ConsultationRoom() {
       <div className="bg-white px-4 pb-2">
         <div className="w-full bg-gray-200 rounded-full h-2">
           <div
-            className="bg-purple-600 h-2 rounded-full transition-all"
+            className="bg-purple-600 h-2 rounded-full transition-all duration-300"
             style={{ width: `${(questionCount / 4) * 100}%` }}
           ></div>
         </div>
@@ -149,25 +212,24 @@ export default function ConsultationRoom() {
       {/* Messages */}
       <div className="flex-1 overflow-y-auto p-4 space-y-3">
         {messages.map((message, index) => (
-          <div
+          <ChatBubble
             key={index}
-            className={`flex ${message.isUser ? 'justify-end' : 'justify-start'}`}
-          >
-            <div
-              className={`max-w-xs lg:max-w-md px-4 py-2 rounded-xl ${
-                message.isUser
-                  ? 'bg-purple-600 text-white'
-                  : 'bg-white text-gray-800 shadow-sm'
-              }`}
-            >
-              {message.text}
-            </div>
-          </div>
+            text={message.text}
+            isUser={message.isUser}
+            color={message.color}
+          />
         ))}
         {loading && (
           <div className="flex justify-start">
-            <div className="bg-white text-gray-800 px-4 py-2 rounded-xl shadow-sm">
-              Escribiendo...
+            <div className="bg-white text-gray-800 px-4 py-2 rounded-xl shadow-sm border-l-4 border-yellow-500">
+              <div className="flex items-center space-x-2">
+                <div className="animate-pulse">Escribiendo</div>
+                <div className="flex space-x-1">
+                  <div className="w-1 h-1 bg-gray-400 rounded-full animate-bounce"></div>
+                  <div className="w-1 h-1 bg-gray-400 rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
+                  <div className="w-1 h-1 bg-gray-400 rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
+                </div>
+              </div>
             </div>
           </div>
         )}
@@ -187,12 +249,12 @@ export default function ConsultationRoom() {
                 : "Escribe tu pregunta..."
             }
             disabled={questionCount >= 4 || loading}
-            className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600"
+            className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600 disabled:bg-gray-100"
           />
           <button
             onClick={sendMessage}
             disabled={questionCount >= 4 || loading || !currentInput.trim()}
-            className="bg-purple-600 text-white p-2 rounded-lg disabled:opacity-50"
+            className="bg-purple-600 text-white p-2 rounded-lg disabled:opacity-50 hover:bg-purple-700 transition-colors"
           >
             <Send size={20} />
           </button>
