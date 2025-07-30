@@ -18,33 +18,25 @@ export default function ConsultationRoom() {
   const [caseData, setCaseData] = useState(null);
 
   useEffect(() => {
-    // Cargar caso activo o crear uno nuevo
     const savedCases = JSON.parse(localStorage.getItem('activeCases') || '[]');
     const existingCase = savedCases.find(c => c.id === id);
 
     if (existingCase) {
-      // Reanudar caso existente
       setCaseData(existingCase);
       setMessages(existingCase.messages || []);
       setQuestionCount(existingCase.questionCount || 0);
     } else {
-      // Crear caso desde los archivos JSON
       loadCaseFromFiles();
     }
   }, [id, mode]);
 
   const loadCaseFromFiles = async () => {
     try {
-      // Seleccionar caso aleatorio de la lista
       const randomCaseFile = cases[Math.floor(Math.random() * cases.length)];
-      
-      // Cargar el archivo JSON del caso
       const response = await fetch(`/cases/${randomCaseFile}.json`);
-      if (!response.ok) {
-        throw new Error('No se pudo cargar el caso');
-      }
+      if (!response.ok) throw new Error('No se pudo cargar el caso');
       const caseFileData = await response.json();
-      
+
       const newCaseData = {
         id,
         mode,
@@ -62,18 +54,14 @@ export default function ConsultationRoom() {
           }
         ]
       };
-      
+
       setCaseData(newCaseData);
       setMessages(newCaseData.messages);
-      
-      // Guardar en casos activos
+
       const savedCases = JSON.parse(localStorage.getItem('activeCases') || '[]');
       const updatedCases = [...savedCases, newCaseData];
       localStorage.setItem('activeCases', JSON.stringify(updatedCases));
-      
     } catch (error) {
-      console.error('Error loading case:', error);
-      // Fallback caso genérico
       const fallbackCase = {
         id,
         mode,
@@ -119,10 +107,19 @@ export default function ConsultationRoom() {
     const question = currentInput;
     setCurrentInput('');
 
+    // Agregar mensaje "escribiendo"
+    const typingIndicator = {
+      text: 'Escribiendo...',
+      isUser: false,
+      color: 'gray',
+      isTyping: true,
+      timestamp: new Date().toISOString()
+    };
+    setMessages([...newMessages, typingIndicator]);
+
     try {
-      // Llamar a la IA con los datos del caso
       const aiResponse = await ask(question, caseData);
-      
+
       const patientResponse = {
         text: aiResponse.response,
         isUser: false,
@@ -131,38 +128,36 @@ export default function ConsultationRoom() {
         timestamp: new Date().toISOString()
       };
 
-      const finalMessages = [...newMessages, patientResponse];
+      // Eliminar typingIndicator antes de añadir la respuesta real
+      const filteredMessages = newMessages.filter(m => !m.isTyping);
+      const finalMessages = [...filteredMessages, patientResponse];
       setMessages(finalMessages);
-      
+
       const newQuestionCount = questionCount + 1;
       setQuestionCount(newQuestionCount);
 
-      // Actualizar caso guardado con sessionId
       const updatedCase = {
         ...caseData,
-        sessionId: aiResponse.sessionId || caseData.sessionId, // Guardar sessionId
+        sessionId: aiResponse.sessionId || caseData.sessionId,
         messages: finalMessages,
         questionCount: newQuestionCount
       };
       setCaseData(updatedCase);
       saveCase(updatedCase);
-      
     } catch (error) {
       console.error('Error sending message:', error);
-      // Agregar mensaje de error
       const errorMessage = {
         text: "Disculpa, hubo un problema de conexión. ¿Puedes intentar de nuevo?",
         isUser: false,
         color: 'brown',
         timestamp: new Date().toISOString()
       };
-      setMessages([...newMessages, errorMessage]);
+      const filteredMessages = newMessages.filter(m => !m.isTyping);
+      setMessages([...filteredMessages, errorMessage]);
     }
   };
 
-  const endSession = () => {
-    navigate(`/post/${id}`);
-  };
+  const endSession = () => navigate(`/post/${id}`);
 
   if (!caseData) return (
     <div className="p-4 text-center">
@@ -217,22 +212,9 @@ export default function ConsultationRoom() {
             text={message.text}
             isUser={message.isUser}
             color={message.color}
+            isTyping={message.isTyping}
           />
         ))}
-        {loading && (
-          <div className="flex justify-start">
-            <div className="bg-white text-gray-800 px-4 py-2 rounded-xl shadow-sm border-l-4 border-yellow-500">
-              <div className="flex items-center space-x-2">
-                <div className="animate-pulse">Escribiendo</div>
-                <div className="flex space-x-1">
-                  <div className="w-1 h-1 bg-gray-400 rounded-full animate-bounce"></div>
-                  <div className="w-1 h-1 bg-gray-400 rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
-                  <div className="w-1 h-1 bg-gray-400 rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
       </div>
 
       {/* Input */}
@@ -263,3 +245,4 @@ export default function ConsultationRoom() {
     </div>
   );
 }
+
