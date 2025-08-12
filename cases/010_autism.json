@@ -1,1 +1,24 @@
-{"id":"010","name":"Diego","mode":"Entrenamiento","disorder":"TEA","personality":"Reservado","initialText":"No entiendo las bromas y prefiero rutinas exactas.","symptoms":["dificultad social","rutinas","hipersensibilidad"],"tests":["AQ-10","RAADS-14"],"unlockableHints":["historia escolar","familia"]}
+{
+"id":"010",
+"name":"Diego",
+"mode":"Realista",
+"disorder":"TEA",
+"personality":"Reservado",
+"initialText":"No entiendo las bromas y prefiero rutinas exactas.",
+"symptoms":["dificultad social","rutinas","hipersensibilidad"],
+"tests":["AQ-10","RAADS-14"],
+"unlockableHints":["historia escolar","familia"],
+"age":16,
+"contextualClues":[
+  "Si lo pienso.. evito el contacto visual porque me resulta incómodo",
+  "Me molesta el ruido de los lugares concurridos, prefiero estar solo",
+  "Sigo rutinas estrictas y me angustio si algo cambia",
+  "No entiendo bien las bromas o el sarcasmo, prefiero la comunicación directa"
+],
+ "backstory":{
+  "trigger":"Cambio de escuela y mayor exposición social",
+  "family_history":"Madre con antecedentes de ansiedad social, padre distante",
+  "relationship_status":"Soltero, pocos amigos cercanos",
+  "previous_episodes":"Siempre he tenido dificultades sociales, pero se intensificaron en la adolescencia"
+}
+}

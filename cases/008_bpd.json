@@ -1,1 +1,25 @@
-{"id":"008","name":"Rubén","mode":"Entrenamiento","disorder":"TLP","personality":"Complejo","initialText":"Un día te amo, al siguiente te odio y no sé por qué.","symptoms":["afecto inestable","miedo abandono","ira intensa"],"tests":["PDQ-4+","MSI-BPD"],"unlockableHints":["historial relaciones","infancia"]}
+{
+    "id": "008",
+    "name": "Sofía",
+    "mode": "Entrenamiento",
+    "disorder": "Trastorno Bipolar Tipo II",
+    "personality": "colaborativa",
+    "age": 28,
+    "occupation": "Artista/Profesora de arte",
+    "initialText": "Doctor, es como si fuera dos personas diferentes. Hay épocas donde me siento súper creativa y energética, y otras donde no puedo ni salir de la cama.",
+    "symptoms": ["episodios hipomaníacos", "episodios depresivos", "cambios de humor", "insomnio durante hipomanía"],
+    "tests": ["Mood Disorder Questionnaire", "Young Mania Rating Scale"],
+    "unlockableHints": ["creatividad", "energía", "ciclos"],
+    "contextualClues": [
+      "Cuando estoy 'arriba' puedo pintar toda la noche sin cansarme",
+      "En las bajadas no puedo ni tocar un pincel, todo me parece horrible",
+      "Mis amigos dicen que soy impredecible, que nunca saben qué Sofía van a encontrar",
+      "Duermo 2-3 horas cuando estoy creativa, pero 12+ horas cuando estoy deprimida"
+    ],
+    "backstory": {
+      "trigger": "Estrés por exposición artística importante que no salió como esperaba",
+      "family_history": "Abuela materna tenía 'cambios de humor extremos'",
+      "relationship_status": "Relación intermitente, afectada por los cambios de humor",
+      "previous_episodes": "Patrones similares desde los primeros años de universidad"
+    }
+}

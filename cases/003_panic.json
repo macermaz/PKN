@@ -1,10 +1,25 @@
 {
-"id":"003",
-"name":"Sara",
-"mode":"Entrenamiento",
-"disorder":"Trastorno de Pánico",
-"personality":"Colaboradora",
-"initialText":"De repente me dan ataques de miedo, sudor y siento que me muero.","symptoms":["taquicardia","miedo intenso","sensación de ahogo"],
-"tests":["PDSS","ASI-3"],
-"unlockableHints":["situaciones sociales","antecedentes"]
-,"treatmentOptions":["TCC","Medicamentos","Mindfulness"]}
+"id": "003",
+    "name": "Diego",
+    "mode": "Entrenamiento",
+    "disorder": "Trastorno de Pánico",
+    "personality": "colaborativa",
+    "age": 26,
+    "occupation": "Vendedor",
+    "initialText": "Doctor, me dan ataques terribles donde literalmente siento que me voy a morir. El corazón se me dispara, sudo muchísimo y es como si no pudiera respirar.",
+    "symptoms": ["ataques de pánico", "agorafobia leve", "ansiedad anticipatoria", "evitación situacional"],
+    "tests": ["Panic Disorder Severity Scale", "Anxiety Sensitivity Index"],
+    "unlockableHints": ["primer ataque", "evitación", "síntomas físicos"],
+    "contextualClues": [
+      "El primer ataque fue en el metro a las 8 de la mañana, ahora evito el transporte público",
+      "He ido tres veces a urgencias porque estaba convencido de que era un infarto",
+      "Siempre llevo agua y un ventilador portátil por si me da otro ataque",
+      "Googleo constantemente mis síntomas, lo que me pone más nervioso"
+    ],
+    "backstory": {
+      "trigger": "Período de estrés laboral intenso con metas inalcanzables",
+      "family_history": "Padre tiene hipertensión, lo que aumenta su miedo a problemas cardíacos",
+      "relationship_status": "Soltero, vive con roommates",
+      "previous_episodes": "Nunca había experimentado ansiedad severa antes"
+    }
+}

@@ -1,0 +1,24 @@
+{"id": "010",
+    "name": "Carlos",
+    "mode": "Entrenamiento",
+    "disorder": "Trastorno por Uso de Sustancias - Alcohol",
+    "personality": "ocultista",
+    "age": 45,
+    "occupation": "Ejecutivo de ventas",
+    "initialText": "Mi esposa dice que tengo un problema con la bebida, pero yo solo tomo para relajarme después del trabajo. Todo el mundo lo hace.",
+    "symptoms": ["tolerancia al alcohol", "síntomas de abstinencia", "pérdida de control", "negación del problema"],
+    "tests": ["AUDIT", "Michigan Alcoholism Screening Test"],
+    "unlockableHints": ["trabajo", "estrés", "negación"],
+    "contextualClues": [
+      "Tomo unas copas todos los días después del trabajo para 'descomprimir'",
+      "Los fines de semana bebo más porque 'me lo merezco'",
+      "Mi rendimiento laboral sigue siendo bueno, así que no puede ser tan malo",
+      "A veces tiemblo un poco por las mañanas hasta que tomo algo"
+    ],
+    "backstory": {
+      "trigger": "Aumento del estrés laboral y presión por objetivos inalcanzables",
+      "family_history": "Padre tenía problemas con el alcohol pero nunca lo admitió",
+      "relationship_status": "Casado hace 15 años, relación tensa por el consumo",
+      "previous_episodes": "Consumo social que fue aumentando gradualmente durante años"
+    }
+}

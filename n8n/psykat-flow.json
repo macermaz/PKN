@@ -1,62 +1,32 @@
 {
-  "name": "PSYKAT Chat Flow",
+  "name": "PSYKAT Random Case Generator",
   "nodes": [
     {
-      "parameters": {
-        "path": "ask",
-        "responseMode": "responseNode"
-      },
+      "parameters": { "path": "new-case", "responseMode": "responseNode" },
       "name": "Webhook",
       "type": "n8n-nodes-base.webhook",
       "position": [250, 300]
     },
     {
       "parameters": {
-        "method": "POST",
-        "url": "http://localhost:8080/completion",
-        "headers": {
-          "Content-Type": "application/json"
-        },
-        "body": {
-          "prompt": "={{ $json.prompt }}",
-          "max_tokens": 120,
-          "temperature": 0.7,
-          "stop": ["\\n", "Usuario:"]
-        }
+        "functionCode": "const casos = [\n  { id: '001', name: 'Lucía Martínez', age: 28, occupation: 'Diseñadora gráfica', disorder: 'Trastorno Depresivo Mayor', personality: 'Reservada pero sincera', symptoms: ['fatiga persistente', 'pérdida de interés', 'insomnio'], trigger: 'Despido reciente', familyHistory: 'Madre con historia de depresión', personalSituation: 'Vive sola, relación reciente terminada', initialText: 'Doctor, últimamente me cuesta levantarme. Todo me parece gris y no encuentro motivación para nada. Incluso cosas que antes disfrutaba ahora me parecen sin sentido.' },\n  { id: '002', name: 'Carlos Gómez', age: 35, occupation: 'Contador', disorder: 'TAG', personality: 'Perfeccionista y ansioso', symptoms: ['preocupación excesiva', 'irritabilidad', 'tensión muscular'], trigger: 'Presión laboral constante', familyHistory: 'Padre con ansiedad generalizada', personalSituation: 'Responsable principal de la hipoteca familiar', initialText: 'Doctor, llevo meses preocupándome por todo, incluso por cosas pequeñas. Me cuesta dormir y estoy irritable todo el tiempo.' },\n  { id: '003', name: 'Sara López', age: 26, occupation: 'Estudiante de medicina', disorder: 'Trastorno de Pánico', personality: 'Ambiciosa pero ansiosa', symptoms: ['ataques de pánico', 'miedo intenso', 'sudoración'], trigger: 'Exámenes finales y presión académica', familyHistory: 'Sin antecedentes familiares', personalSituation: 'Comparte piso, relación estable pero conflictiva', initialText: 'Doctor, de repente me dan ataques de miedo, sudor y siento que me muero. Esto me sucede especialmente en situaciones de estrés.' }\n];\nconst idx = Math.floor(Math.random() * casos.length);\nreturn casos[idx];"
       },
-      "name": "LLM",
-      "type": "n8n-nodes-base.httpRequest",
+      "name": "RandomCase",
+      "type": "n8n-nodes-base.function",
       "position": [500, 300]
     },
     {
       "parameters": {
-        "functionCode": "return { response: $json.content?.trim() || '...' };"
-      },
-      "name": "FormatResponse",
-      "type": "n8n-nodes-base.function",
-      "position": [750, 300]
-    },
-    {
-      "parameters": {
         "responseCode": 200,
-        "options": {
-          "responseData": "={{ $json }}"
-        }
+        "options": { "responseData": "={{ $json }}" }
       },
       "name": "RespondToFrontend",
       "type": "n8n-nodes-base.respondToWebhook",
-      "position": [1000, 300]
+      "position": [750, 300]
     }
   ],
   "connections": {
-    "Webhook": {
-      "main": [[{ "node": "LLM", "type": "main", "index": 0 }]]
-    },
-    "LLM": {
-      "main": [[{ "node": "FormatResponse", "type": "main", "index": 0 }]]
-    },
-    "FormatResponse": {
-      "main": [[{ "node": "RespondToFrontend", "type": "main", "index": 0 }]]
-    }
+    "Webhook": { "main": [[{ "node": "RandomCase", "type": "main", "index": 0 }]] },
+    "RandomCase": { "main": [[{ "node": "RespondToFrontend", "type": "main", "index": 0 }]] }
   }
 }

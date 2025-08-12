@@ -1,1 +1,25 @@
-{"id":"005","name":"Andrea","mode":"Entrenamiento","disorder":"TDAH","personality":"Colaboradora","initialText":"No consigo concentrarme, olvido todo y acabo tareas a medias.","symptoms":["distracción","impulsividad","olvido frecuente"],"tests":["CAARS","ASRS"],"unlockableHints":["historia escolar","rutina"]}
+{"id": "004",
+    "name": "Ana",
+    "mode": "Entrenamiento",
+    "disorder": "TDAH - Presentación Combinada",
+    "personality": "colaborativa",
+    "age": 29,
+    "occupation": "Diseñadora Gráfica",
+    "initialText": "¡Hola doctor! Perdón, llegué súper tarde... se me olvidó completamente la cita. Vengo porque es imposible concentrarme en nada y siempre dejo todo a medias, es desesperante.",
+    "symptoms": ["inatención severa", "hiperactividad", "impulsividad", "desorganización crónica", "olvidos frecuentes"],
+    "tests": ["CAARS", "Adult ADHD Self-Report Scale"],
+    "unlockableHints": ["organización", "relaciones", "trabajo"],
+    "contextualClues": [
+      "Empiezo mil proyectos personales pero nunca termino ninguno",
+      "Interrumpo a la gente sin darme cuenta, me siento terrible después",
+      "Pierdo las llaves o el móvil literalmente todos los días",
+      "En reuniones largas tengo que levantarme o mover las piernas constantemente"
+    ],
+    "backstory": {
+      "trigger": "Nuevo trabajo que requiere mucha más organización y estructura",
+      "family_history": "Hermano menor diagnosticado con TDAH hace dos años",
+      "relationship_status": "Soltera, relaciones que no duran mucho",
+      "previous_episodes": "Problemas de concentración y organización desde la infancia"
+    
+    }
+}

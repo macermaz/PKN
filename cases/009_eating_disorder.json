@@ -1,0 +1,24 @@
+{"id": "009",
+    "name": "Lucía",
+    "mode": "Entrenamiento",
+    "disorder": "Trastorno de la Conducta Alimentaria - Bulimia Nerviosa",
+    "personality": "ocultista",
+    "age": 22,
+    "occupation": "Estudiante de nutrición",
+    "initialText": "Vengo porque mis padres me obligaron... dicen que tengo un problema con la comida, pero no es para tanto. Solo intento cuidarme.",
+    "symptoms": ["episodios de atracón", "purgas compensatorias", "preocupación excesiva por el peso", "distorsión de imagen corporal"],
+    "tests": ["Eating Attitudes Test", "Bulimia Test-Revised"],
+    "unlockableHints": ["control", "imagen", "secreto"],
+    "contextualClues": [
+      "Como normal delante de otros, pero a solas es diferente",
+      "Conozco las calorías exactas de todo lo que como",
+      "Hago ejercicio compulsivamente después de comer 'demasiado'",
+      "Evito espejos de cuerpo completo y fotos donde se vea mi cuerpo"
+    ],
+    "backstory": {
+      "trigger": "Comentario sobre su peso de parte de un familiar durante las vacaciones",
+      "family_history": "Madre siempre preocupada por el peso y la apariencia",
+      "relationship_status": "Soltera, evita relaciones íntimas",
+      "previous_episodes": "Dietas restrictivas desde la adolescencia que fueron escalando"
+    }
+}

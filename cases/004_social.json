@@ -1,1 +1,24 @@
-{"id":"004","name":"Javier","mode":"Entrenamiento","disorder":"Fobia Social","personality":"Ocultista","initialText":"No voy a reuniones, me sudan las manos solo pensarlo.","symptoms":["miedo al rechazo","evitación","sudoración"],"tests":["LSAS","SPIN"],"unlockableHints":["historia escolar","familia"]}
+ {"id": "006",
+    "name": "Carmen",
+    "mode": "Entrenamiento",
+    "disorder": "Trastorno de Ansiedad Social",
+    "personality": "reservado",
+    "age": 23,
+    "occupation": "Estudiante universitaria",
+    "initialText": "Hola doctor... me cuesta mucho estar aquí. Evito las reuniones y presentaciones porque me sudan las manos solo de pensarlo y siento que todos me van a juzgar.",
+    "symptoms": ["miedo intenso al juicio social", "evitación de situaciones sociales", "síntomas físicos de ansiedad", "baja autoestima"],
+    "tests": ["Social Phobia Scale", "Liebowitz Social Anxiety Scale"],
+    "unlockableHints": ["universidad", "presentaciones", "juicio"],
+    "contextualClues": [
+      "Falto a clases cuando hay presentaciones orales",
+      "En cafeterías como sola porque me da pánico que me vean comer",
+      "Sudo mucho y me tiemblan las manos cuando tengo que hablar en público",
+      "Pienso que la gente siempre está hablando mal de mí"
+    ],
+    "backstory": {
+      "trigger": "Inicio de la universidad y mayor exposición social",
+      "family_history": "Padre muy crítico, familia con altas expectativas",
+      "relationship_status": "Soltera, pocas amistades cercanas",
+        "previous_episodes": "Siempre he sido tímida, pero la ansiedad social ha empeorado en la universidad"
+    }
+}

@@ -1,11 +1,25 @@
 {
   "id": "002",
-  "name": "Carlos",
-  "mode": "Entrenamiento",
-  "disorder":"F41 Trastorno de Ansiedad Generalizada",
-  "personality": "Reservado",
-  "initialText": "Doctor, llevo meses preocupándome por todo, incluso por cosas pequeñas.",
-  "symptoms": ["preocupación excesiva", "irritabilidad", "tensión muscular"],
-  "tests": ["GAD-7", "STAI"],
-  "unlockableHints": ["familia", "trabajo"]
+    "name": "Laura",
+    "mode": "Entrenamiento",
+    "disorder": "Trastorno de Ansiedad Generalizada",
+    "personality": "colaborativa",
+    "age": 42,
+    "occupation": "Contadora",
+    "initialText": "Doctor, llevo meses sin poder parar de preocuparme. Desde que mis hijos empezaron la universidad hasta si pagué correctamente todas las facturas... es agotador vivir así.",
+    "symptoms": ["preocupación excesiva", "tensión muscular", "fatiga por ansiedad", "irritabilidad", "dificultad para relajarse"],
+    "tests": ["GAD-7", "Beck Anxiety Inventory"],
+    "unlockableHints": ["control", "perfeccionismo", "familia"],
+    "contextualClues": [
+      "Hago listas de todo pero aún así sigo preocupándome por si se me olvida algo",
+      "Tengo dolores constantes en el cuello y hombros por la tensión",
+      "Reviso los emails del trabajo incluso los fines de semana",
+      "Me molesto cuando mi familia no sigue mis 'sistemas' organizacionales"
+    ],
+    "backstory": {
+      "trigger": "Hijos mayores comenzaron universidad, cambios en la dinámica familiar",
+      "family_history": "Madre era muy ansiosa y controladora",
+      "relationship_status": "Casada hace 20 años, tres hijos",
+      "previous_episodes": "Ansiedad leve durante embarazos y períodos de estrés"
+    }
 }

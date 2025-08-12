@@ -1,12 +1,25 @@
 {
-  "id": "001",
-  "name": "Lucía",
-  "mode": "Entrenamiento",
-  "personality": "collaborative",
-  "initialText": "Doctora, últimamente me cuesta levantarme. Todo me parece gris.",
-  "symptoms": ["fatiga", "anhedonia", "insomnio"],
-  "disorder": "Trastorno Depresivo Mayor, episodio moderado",
-  "tests": ["Beck", "HAM-D"],
-  "unlockableHints": ["familia", "trabajo"],
-  "treatmentOptions": ["CBT", "ISRS", "Ejercicio"]
+  "id": "002",
+    "name": "María",
+    "mode": "Entrenamiento",
+    "disorder": "Trastorno Depresivo Mayor - Episodio Moderado",
+    "personality": "colaborativa",
+    "age": 34,
+    "occupation": "Profesora",
+    "initialText": "Doctora, llevo tres meses que me cuesta muchísimo levantarme por las mañanas. Todo me parece gris y sin sentido, como si hubiera perdido el color de la vida.",
+    "symptoms": ["anhedonia", "fatiga matutina", "insomnio terminal", "sentimientos de culpa", "dificultad concentración"],
+    "tests": ["Beck Depression Inventory", "Hamilton Depression Scale"],
+    "unlockableHints": ["familia", "trabajo", "duelo"],
+    "contextualClues": [
+      "Antes disfrutaba mucho leyendo, pero ahora los libros 'no me dicen nada'",
+      "Me despierto automáticamente a las 4:30 AM con una sensación horrible en el pecho",
+      "Siento que no estuve ahí para mi madre cuando me necesitaba",
+      "Mis estudiantes me han preguntado si estoy bien, noto que estoy más distante"
+    ],
+    "backstory": {
+      "trigger": "Fallecimiento de su madre hace 4 meses tras enfermedad prolongada",
+      "family_history": "Madre tuvo episodios depresivos en el pasado",
+      "relationship_status": "Soltera, pocos amigos cercanos",
+      "previous_episodes": "Timidez extrema desde la infancia, empeoró en la adolescencia"
+    }  
 }

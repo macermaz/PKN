@@ -13,7 +13,7 @@ export default function useLLM() {
     }
     abortControllerRef.current = new AbortController();
 
-    // Construir el prompt completo para el paciente
+    // Construir el prompt completo para el paciente con datos específicos
     const fullPrompt = buildPatientPrompt(prompt, caseData);
     
     // Generar o recuperar sessionId
@@ -26,12 +26,14 @@ export default function useLLM() {
         patientName: caseData.patientName,
         disorder: caseData.disorder,
         personality: caseData.personality,
-        symptoms: caseData.symptoms
+        symptoms: caseData.symptoms,
+        age: caseData.age,
+        occupation: caseData.occupation
       }
     };
 
     try {
-      const res = await fetch('http://localhost:5678/webhook-test/ask', {
+      const res = await fetch('http://localhost:5678/webhook/ask', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -89,16 +91,51 @@ export default function useLLM() {
   return { ask, loading };
 }
 
-// Función para construir el prompt del paciente
+// Función para construir el prompt del paciente con contexto específico
 function buildPatientPrompt(doctorQuestion, caseData) {
-  const personality = caseData.personality || 'colaborativo';
-  const symptoms = caseData.symptoms || [];
-  const disorder = caseData.disorder || 'TDAH, TOC,n Depresión';
+  const patientName = caseData.patientName || 'Paciente';
+  const age = caseData.age || 30;
+  const occupation = caseData.occupation || 'trabajador';
+  const personality = caseData.personalityDescription || caseData.personality || 'colaborativo';
+  const symptoms = caseData.symptoms || ['malestar general'];
+  const disorder = caseData.disorder?.replace('Trastorno', '').trim() || 'ansiedad y estrés';
+  const trigger = caseData.trigger || 'Estrés general';
+  const familyHistory = caseData.familyHistory || 'Sin antecedentes conocidos';
+  const personalSituation = caseData.personalSituation || 'Información personal';
   
-  return `Eres un paciente con ${disorder}. Tu personalidad es ${personality}. Tus síntomas principales son: ${symptoms.join(', ')}.
+  // Convertir síntomas a descripción más natural
+  const symptomsDescription = symptoms.length > 3 ? 
+    symptoms.slice(0, 3).join(', ') + ' entre otros' : 
+    symptoms.join(', ');
+  
+  return `CONTEXTO DEL PACIENTE:
+Nombre: ${patientName}
+Edad: ${age}
+Ocupación: ${occupation}
+Diagnóstico (NO REVELAR): ${disorder}
 
-IMPORTANTE: Responde como un paciente real, no reveles tu diagnóstico, sé coherente con tus síntomas.
+PERSONALIDAD Y FORMA DE RESPONDER:
+${personality}
 
-Psicólogo: "${doctorQuestion}"
-Paciente:`;
+SÍNTOMAS ACTUALES (responder de forma coherente):
+Síntomas principales que experimentas: ${symptomsDescription}
+
+TRASFONDO PERSONAL:
+Desencadenante de tus síntomas: ${trigger}
+Historia familiar relevante: ${familyHistory}
+Situación personal: ${personalSituation}
+
+IMPORTANTE: Solo menciona estos aspectos si el doctor pregunta directamente sobre ellos.
+
+INSTRUCCIONES ESPECÍFICAS:
+1. Responde como ${patientName}, un paciente real de ${age} años
+2. NO reveles tu diagnóstico específico - el doctor debe descubrirlo
+3. Sé coherente con tus síntomas y personalidad
+4. Si el doctor pregunta sobre algo relacionado con tus síntomas, proporciona pistas sutiles
+5. Responde en primera persona, como en una consulta real
+6. Mantén la coherencia con conversaciones anteriores
+
+PREGUNTA DEL DOCTOR: "${doctorQuestion}"
+
+RESPUESTA DEL PACIENTE (máximo 2-3 frases, natural y coherente):`;
 }

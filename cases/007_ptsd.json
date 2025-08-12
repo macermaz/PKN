@@ -1,1 +1,24 @@
-{"id":"007","name":"Laura","mode":"Entrenamiento","disorder":"TEPT","personality":"Colaboradora","initialText":"Sigo viendo el accidente cuando cierro los ojos.","symptoms":["flashbacks","insomnio","hipervigilancia"],"tests":["PCL-5","IES-R"],"unlockableHints":["evento traumático","soporte social"]}
+{"id": "007",
+    "name": "Miguel",
+    "mode": "Entrenamiento", 
+    "disorder": "Trastorno de Estrés Postraumático",
+    "personality": "reservado",
+    "age": 31,
+    "occupation": "Paramédico",
+    "initialText": "Doctor, después del accidente que atendí el mes pasado... no puedo sacármelo de la cabeza. Sigo viendo las imágenes cuando cierro los ojos.",
+    "symptoms": ["flashbacks", "pesadillas", "hipervigilancia", "evitación", "embotamiento emocional"],
+    "tests": ["PCL-5", "Clinician-Administered PTSD Scale"],
+    "unlockableHints": ["accidente", "trabajo", "imágenes"],
+    "contextualClues": [
+      "Las sirenas de ambulancia me provocan flashbacks inmediatos",
+      "No puedo dormir más de 2-3 horas seguidas por las pesadillas",
+      "Estoy constantemente alerta, cualquier ruido fuerte me sobresalta",
+      "He perdido interés en cosas que antes me gustaban, como el fútbol con amigos"
+    ],
+    "backstory": {
+      "trigger": "Accidente grave con múltiples víctimas fatales que atendió como paramédico",
+      "family_history": "Tío veterano de guerra con PTSD no tratado",
+      "relationship_status": "En una relación de 2 años que se está deteriorando",
+      "previous_episodes": "Exposición previa a traumas laborales pero nunca tan severos"
+    }
+}

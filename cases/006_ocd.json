@@ -1,10 +1,25 @@
 {
-"id":"006",
-"name":"Miguel",
-"mode":"Entrenamiento",
-"disorder":"TOC",
-"personality":"Reservado",
-"initialText":"Debo comprobar la puerta 7 veces o algo malo pasará.",
-"symptoms":["obsesiones","compulsiones","dudas patológicas"],
-"tests":["Y-BOCS","OCI-R"],
-"unlockableHints":["familia","estrés"]}
+"id": "005",
+    "name": "Roberto",
+    "mode": "Entrenamiento",
+    "disorder": "Trastorno Obsesivo-Compulsivo",
+    "personality": "reservado",
+    "age": 35,
+    "occupation": "Ingeniero",
+    "initialText": "Doctor... esto me da muchísima vergüenza contarlo, pero tengo que hacer ciertas cosas exactamente siete veces antes de salir de casa, o siento que algo terrible le va a pasar a mi familia.",
+    "symptoms": ["obsesiones numéricas", "compulsiones de verificación", "rituales de limpieza", "ansiedad severa por contaminación"],
+    "tests": ["Yale-Brown Obsessive Compulsive Scale", "Obsessive-Compulsive Inventory"],
+    "unlockableHints": ["número siete", "familia", "rituales"],
+    "contextualClues": [
+      "Tengo que contar hasta siete antes de cerrar cualquier puerta",
+      "Verifico las cerraduras exactamente siete veces antes de irme",
+      "Me lavo las manos hasta que se me irritan, especialmente después de tocar algo 'sucio'",
+      "Tengo pensamientos horribles sobre que algo malo les pase a mi esposa e hijo"
+    ],
+    "backstory": {
+      "trigger": "Nacimiento de su primer hijo hace 8 meses intensificó las obsesiones",
+      "family_history": "Abuela materna era muy supersticiosa con números y rituales",
+      "relationship_status": "Casado hace 3 años, padre primerizo",
+      "previous_episodes": "Rituales menores y supersticiones desde la adolescencia"
+    }
+}
