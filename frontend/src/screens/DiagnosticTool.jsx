@@ -1,131 +1,61 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, CheckCircle, Circle, Brain, Target } from 'lucide-react';
-
-const SYMPTOM_CATEGORIES = {
-  cognitivos: {
-    name: "Síntomas Cognitivos",
-    color: "blue",
-    symptoms: [
-      "Dificultad de concentración",
-      "Problemas de memoria",
-      "Pensamientos repetitivos",
-      "Indecisión",
-      "Pensamientos catastróficos",
-      "Confusión mental",
-      "Pérdida de atención",
-      "Rumiación"
-    ]
-  },
-  emocionales: {
-    name: "Síntomas Emocionales", 
-    color: "purple",
-    symptoms: [
-      "Tristeza persistente",
-      "Ansiedad",
-      "Irritabilidad",
-      "Miedo intenso",
-      "Anhedonia (pérdida de placer)",
-      "Desesperanza",
-      "Culpa excesiva",
-      "Cambios de humor",
-      "Apatía",
-      "Nerviosismo"
-    ]
-  },
-  conductuales: {
-    name: "Síntomas Conductuales",
-    color: "green", 
-    symptoms: [
-      "Evitación social",
-      "Compulsiones",
-      "Aislamiento",
-      "Agitación psicomotriz",
-      "Inquietud motora", 
-      "Comportamientos repetitivos",
-      "Procrastinación extrema",
-      "Hiperactividad",
-      "Impulsividad"
-    ]
-  },
-  fisicos: {
-    name: "Síntomas Físicos",
-    color: "red",
-    symptoms: [
-      "Insomnio",
-      "Fatiga",
-      "Palpitaciones",
-      "Sudoración",
-      "Tensión muscular",
-      "Dolores de cabeza",
-      "Problemas digestivos",
-      "Temblores",
-      "Mareos",
-      "Falta de aire"
-    ]
-  }
-};
-
-const DISORDER_DATABASE = {
-  "Trastorno Depresivo Mayor": {
-    symptoms: ["Tristeza persistente", "Anhedonia (pérdida de placer)", "Fatiga", "Insomnio", "Dificultad de concentración", "Culpa excesiva", "Desesperanza"],
-    code: "F32.x",
-    confidence: 0
-  },
-  "Trastorno de Ansiedad Generalizada": {
-    symptoms: ["Ansiedad", "Preocupación excesiva", "Inquietud motora", "Fatiga", "Dificultad de concentración", "Irritabilidad", "Tensión muscular"],
-    code: "F41.1", 
-    confidence: 0
-  },
-  "Trastorno de Pánico": {
-    symptoms: ["Miedo intenso", "Palpitaciones", "Sudoración", "Temblores", "Falta de aire", "Mareos", "Despersonalización"],
-    code: "F41.0",
-    confidence: 0
-  },
-  "TDAH": { 
-    symptoms: ["Dificultad de concentración", "Hiperactividad", "Impulsividad", "Pérdida de atención", "Inquietud motora", "Procrastinación extrema"],
-    code: "F90.x",
-    confidence: 0
-  },
-  "Trastorno Obsesivo-Compulsivo": {
-    symptoms: ["Pensamientos repetitivos", "Compulsiones", "Ansiedad", "Comportamientos repetitivos", "Rumiación"],
-    code: "F42",
-    confidence: 0
-  },
-  "Trastorno de Estrés Postraumático": {
-    symptoms: ["Flashbacks", "Evitación social", "Hipervigilancia", "Insomnio", "Irritabilidad", "Pensamientos intrusivos"],
-    code: "F43.1",
-    confidence: 0
-  },
-  "Trastorno Límite de Personalidad": {
-    symptoms: ["Cambios de humor", "Miedo al abandono", "Impulsividad", "Irritabilidad", "Aislamiento", "Inestabilidad emocional"],
-    code: "F60.3", 
-    confidence: 0
-  },
-  "Fobia Social": {
-    symptoms: ["Miedo intenso", "Evitación social", "Sudoración", "Palpitaciones", "Ansiedad", "Aislamiento"],
-    code: "F40.1",
-    confidence: 0
-  },
-  "Trastorno Bipolar": {
-    symptoms: ["Cambios de humor", "Episodios maníacos", "Episodios depresivos", "Insomnio", "Hiperactividad", "Impulsividad"],
-    code: "F31.x",
-    confidence: 0
-  },
-  "Trastorno del Espectro Autista": {
-    symptoms: ["Dificultades sociales", "Comportamientos repetitivos", "Rigidez cognitiva", "Hipersensibilidad sensorial"],
-    code: "F84.0", 
-    confidence: 0
-  }
-};
+import { ArrowLeft, CheckCircle, XCircle, Brain, Target, Award } from 'lucide-react';
 
 export default function DiagnosticTool() {
   const { id } = useParams();
   const navigate = useNavigate();
+  
+  const [step, setStep] = useState(1); // 1: Síntomas, 2: Diagnóstico, 3: Resultados
   const [selectedSymptoms, setSelectedSymptoms] = useState([]);
-  const [results, setResults] = useState([]);
-  const [showResults, setShowResults] = useState(false);
+  const [selectedDiagnosis, setSelectedDiagnosis] = useState('');
+  const [confidence, setConfidence] = useState(50);
   const [caseData, setCaseData] = useState(null);
+  const [results, setResults] = useState(null);
+
+  // Síntomas categorizados
+  const symptomCategories = {
+    'Estado de Ánimo': [
+      'tristeza persistente', 'anhedonia', 'desesperanza', 'culpabilidad',
+      'irritabilidad', 'labilidad emocional', 'euforia', 'grandiosidad'
+    ],
+    'Ansiedad': [
+      'preocupación excesiva', 'nerviosismo', 'tensión muscular', 'inquietud',
+      'taquicardia', 'sudoración', 'temblores', 'sensación de ahogo'
+    ],
+    'Cognitivo': [
+      'dificultad concentración', 'olvidos frecuentes', 'indecisión', 'pensamientos intrusivos',
+      'rumiación', 'ideas de referencia', 'paranoia', 'alucinaciones'
+    ],
+    'Conductual': [
+      'evitación', 'compulsiones', 'impulsividad', 'agitación psicomotriz',
+      'aislamiento social', 'rituales', 'hiperactividad', 'tics'
+    ],
+    'Fisiológico': [
+      'insomnio', 'hipersomnia', 'fatiga', 'pérdida apetito',
+      'aumento apetito', 'dolores inexplicables', 'mareos', 'náuseas'
+    ],
+    'Social': [
+      'dificultad relaciones', 'miedo al rechazo', 'conflictos interpersonales',
+      'dependencia emocional', 'manipulación', 'aislamiento'
+    ]
+  };
+
+  // Diagnósticos disponibles
+  const diagnosisOptions = [
+    'F32 - Episodio Depresivo Mayor',
+    'F41.1 - Trastorno de Ansiedad Generalizada',
+    'F41.0 - Trastorno de Pánico',
+    'F40.1 - Fobia Social',
+    'F90 - Trastorno por Déficit de Atención e Hiperactividad',
+    'F42 - Trastorno Obsesivo-Compulsivo',
+    'F43.1 - Trastorno de Estrés Postraumático',
+    'F60.3 - Trastorno Límite de la Personalidad',
+    'F10.2 - Trastorno por Uso de Alcohol',
+    'F84.0 - Trastorno del Espectro Autista',
+    'F25 - Trastorno Esquizoafectivo',
+    'F31 - Trastorno Bipolar'
+  ];
 
   useEffect(() => {
     // Cargar datos del caso
@@ -138,51 +68,91 @@ export default function DiagnosticTool() {
 
   const toggleSymptom = (symptom) => {
     setSelectedSymptoms(prev => 
-      prev.includes(symptom)
+      prev.includes(symptom) 
         ? prev.filter(s => s !== symptom)
         : [...prev, symptom]
     );
-    setShowResults(false);
   };
 
-  const calculateDiagnosis = () => {
-    const diagnoses = Object.entries(DISORDER_DATABASE).map(([disorder, data]) => {
-      const matchCount = data.symptoms.filter(symptom => 
-        selectedSymptoms.some(selected => 
-          selected.toLowerCase().includes(symptom.toLowerCase()) ||
-          symptom.toLowerCase().includes(selected.toLowerCase())
-        )
-      ).length;
-      
-      const confidence = Math.min(95, (matchCount / data.symptoms.length) * 100);
-      
-      return {
-        disorder,
-        code: data.code,
-        confidence: Math.round(confidence),
-        matchedSymptoms: matchCount,
-        totalSymptoms: data.symptoms.length
-      };
-    }).filter(d => d.confidence > 10)
-      .sort((a, b) => b.confidence - a.confidence);
+  const calculateDiagnosticScore = () => {
+    if (!caseData) return { total: 0, breakdown: {} };
 
-    setResults(diagnoses);
-    setShowResults(true);
+    const actualSymptoms = caseData.symptoms || [];
+    const actualDisorder = caseData.disorder || '';
+
+    // Puntuación por síntomas (40%)
+    const symptomMatches = selectedSymptoms.filter(s => 
+      actualSymptoms.some(as => as.toLowerCase().includes(s.toLowerCase()) || 
+                              s.toLowerCase().includes(as.toLowerCase()))
+    ).length;
+    const symptomScore = Math.min((symptomMatches / Math.max(actualSymptoms.length, 1)) * 40, 40);
+
+    // Puntuación por diagnóstico (50%)
+    const diagnosisMatch = selectedDiagnosis.toLowerCase().includes(actualDisorder.toLowerCase()) ||
+                          actualDisorder.toLowerCase().includes(selectedDiagnosis.toLowerCase());
+    const diagnosisScore = diagnosisMatch ? 50 : 0;
+
+    // Puntuación por confianza (10%)
+    const confidenceScore = confidence >= 70 ? 10 : (confidence / 70) * 10;
+
+    const total = Math.round(symptomScore + diagnosisScore + confidenceScore);
+
+    return {
+      total,
+      breakdown: {
+        symptoms: Math.round(symptomScore),
+        diagnosis: diagnosisScore,
+        confidence: Math.round(confidenceScore),
+        symptomMatches,
+        totalSymptoms: actualSymptoms.length
+      }
+    };
   };
 
-  const getConfidenceColor = (confidence) => {
-    if (confidence >= 80) return "text-green-600 bg-green-100";
-    if (confidence >= 60) return "text-yellow-600 bg-yellow-100"; 
-    if (confidence >= 40) return "text-orange-600 bg-orange-100";
-    return "text-red-600 bg-red-100";
+  const submitDiagnosis = () => {
+    const score = calculateDiagnosticScore();
+    setResults(score);
+    setStep(3);
+
+    // Guardar resultado en localStorage para estadísticas
+    const diagnosticResults = JSON.parse(localStorage.getItem('diagnosticResults') || '[]');
+    diagnosticResults.push({
+      caseId: id,
+      patientName: caseData?.patientName,
+      score: score.total,
+      selectedSymptoms,
+      selectedDiagnosis,
+      confidence,
+      actualDisorder: caseData?.disorder,
+      timestamp: new Date().toISOString()
+    });
+    localStorage.setItem('diagnosticResults', JSON.stringify(diagnosticResults));
   };
 
-  const getConfidenceLabel = (confidence) => {
-    if (confidence >= 80) return "Alta";
-    if (confidence >= 60) return "Moderada";
-    if (confidence >= 40) return "Baja";
-    return "Muy Baja";
+  const getScoreColor = (score) => {
+    if (score >= 80) return 'text-green-600';
+    if (score >= 60) return 'text-yellow-600';
+    return 'text-red-600';
   };
+
+  const getScoreMessage = (score) => {
+    if (score >= 90) return '¡Excelente diagnóstico!';
+    if (score >= 80) return 'Muy buen diagnóstico';
+    if (score >= 70) return 'Diagnóstico aceptable';
+    if (score >= 60) return 'Diagnóstico mejorable';
+    return 'Necesitas más práctica';
+  };
+
+  if (!caseData) {
+    return (
+      <div className="min-h-screen bg-gray-100 p-4 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin w-8 h-8 border-4 border-purple-600 border-t-transparent rounded-full mx-auto mb-4"></div>
+          <p>Cargando herramienta diagnóstica...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-100 p-4">
@@ -197,132 +167,232 @@ export default function DiagnosticTool() {
           </button>
           <div>
             <h1 className="text-2xl font-bold flex items-center">
-              <Brain className="mr-2 text-purple-600" size={28} />
+              <Brain className="mr-2 text-purple-600" size={24} />
               Herramienta Diagnóstica
             </h1>
-            {caseData && (
-              <p className="text-gray-600">Caso: {caseData.patientName}</p>
-            )}
+            <p className="text-gray-600">Paciente: {caseData.patientName}</p>
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          {/* Selección de Síntomas */}
-          <div className="space-y-4">
-            <h2 className="text-xl font-semibold mb-4">Selecciona los síntomas observados</h2>
-            
-            {Object.entries(SYMPTOM_CATEGORIES).map(([key, category]) => (
-              <div key={key} className="bg-white rounded-xl shadow-lg p-4">
-                <h3 className={`font-semibold mb-3 text-${category.color}-600 flex items-center`}>
-                  <div className={`w-3 h-3 bg-${category.color}-500 rounded-full mr-2`}></div>
-                  {category.name}
-                </h3>
-                <div className="grid grid-cols-1 gap-2">
-                  {category.symptoms.map(symptom => (
-                    <button
-                      key={symptom}
-                      onClick={() => toggleSymptom(symptom)}
-                      className={`flex items-center p-2 rounded-lg text-left transition-all ${
-                        selectedSymptoms.includes(symptom)
-                          ? `bg-${category.color}-100 border-2 border-${category.color}-500`
-                          : 'bg-gray-50 border-2 border-transparent hover:bg-gray-100'
-                      }`}
-                    >
-                      {selectedSymptoms.includes(symptom) ? (
-                        <CheckCircle size={18} className={`text-${category.color}-600 mr-2`} />
-                      ) : (
-                        <Circle size={18} className="text-gray-400 mr-2" />
-                      )}
-                      <span className="text-sm">{symptom}</span>
-                    </button>
+        {/* Progress Indicator */}
+        <div className="mb-8">
+          <div className="flex items-center justify-center space-x-8">
+            <div className={`flex items-center ${step >= 1 ? 'text-purple-600' : 'text-gray-400'}`}>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center ${step >= 1 ? 'bg-purple-600 text-white' : 'bg-gray-300'}`}>
+                1
+              </div>
+              <span className="ml-2 font-medium">Síntomas</span>
+            </div>
+            <div className={`w-16 h-1 ${step >= 2 ? 'bg-purple-600' : 'bg-gray-300'} rounded`}></div>
+            <div className={`flex items-center ${step >= 2 ? 'text-purple-600' : 'text-gray-400'}`}>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center ${step >= 2 ? 'bg-purple-600 text-white' : 'bg-gray-300'}`}>
+                2
+              </div>
+              <span className="ml-2 font-medium">Diagnóstico</span>
+            </div>
+            <div className={`w-16 h-1 ${step >= 3 ? 'bg-purple-600' : 'bg-gray-300'} rounded`}></div>
+            <div className={`flex items-center ${step >= 3 ? 'text-purple-600' : 'text-gray-400'}`}>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center ${step >= 3 ? 'bg-purple-600 text-white' : 'bg-gray-300'}`}>
+                3
+              </div>
+              <span className="ml-2 font-medium">Resultados</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Step 1: Symptom Selection */}
+        {step === 1 && (
+          <div className="bg-white rounded-xl shadow-lg p-6">
+            <h2 className="text-xl font-semibold mb-4 flex items-center">
+              <CheckCircle className="mr-2 text-green-600" size={20} />
+              Selecciona los síntomas observados
+            </h2>
+            <p className="text-gray-600 mb-6">
+              Marca todos los síntomas que identificaste durante la entrevista con {caseData.patientName}
+            </p>
+
+            <div className="space-y-6">
+              {Object.entries(symptomCategories).map(([category, symptoms]) => (
+                <div key={category} className="border rounded-lg p-4">
+                  <h3 className="font-semibold text-lg mb-3 text-purple-700">{category}</h3>
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+                    {symptoms.map(symptom => (
+                      <label key={symptom} className="flex items-center space-x-2 cursor-pointer hover:bg-gray-50 p-2 rounded">
+                        <input
+                          type="checkbox"
+                          checked={selectedSymptoms.includes(symptom)}
+                          onChange={() => toggleSymptom(symptom)}
+                          className="text-purple-600 focus:ring-purple-500"
+                        />
+                        <span className="text-sm">{symptom}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-8 flex justify-between items-center">
+              <div className="text-sm text-gray-600">
+                Síntomas seleccionados: <span className="font-semibold">{selectedSymptoms.length}</span>
+              </div>
+              <button
+                onClick={() => setStep(2)}
+                disabled={selectedSymptoms.length === 0}
+                className="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                Siguiente: Diagnóstico
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Step 2: Diagnosis Selection */}
+        {step === 2 && (
+          <div className="bg-white rounded-xl shadow-lg p-6">
+            <h2 className="text-xl font-semibold mb-4 flex items-center">
+              <Target className="mr-2 text-blue-600" size={20} />
+              Establece tu diagnóstico
+            </h2>
+            <p className="text-gray-600 mb-6">
+              Basándote en los síntomas observados, selecciona el diagnóstico más probable
+            </p>
+
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Diagnóstico Principal
+                </label>
+                <select
+                  value={selectedDiagnosis}
+                  onChange={(e) => setSelectedDiagnosis(e.target.value)}
+                  className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                >
+                  <option value="">Selecciona un diagnóstico...</option>
+                  {diagnosisOptions.map(diagnosis => (
+                    <option key={diagnosis} value={diagnosis}>{diagnosis}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Nivel de Confianza: {confidence}%
+                </label>
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  value={confidence}
+                  onChange={(e) => setConfidence(parseInt(e.target.value))}
+                  className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+                  style={{
+                    background: `linear-gradient(to right, #ef4444 0%, #f59e0b 50%, #10b981 100%)`
+                  }}
+                />
+                <div className="flex justify-between text-xs text-gray-500 mt-1">
+                  <span>Muy incierto</span>
+                  <span>Moderado</span>
+                  <span>Muy seguro</span>
+                </div>
+              </div>
+
+              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <h4 className="font-medium text-blue-800 mb-2">Síntomas seleccionados:</h4>
+                <div className="flex flex-wrap gap-2">
+                  {selectedSymptoms.map(symptom => (
+                    <span key={symptom} className="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs">
+                      {symptom}
+                    </span>
                   ))}
                 </div>
               </div>
-            ))}
+            </div>
 
-            {/* Botón de Análisis */}
-            <button
-              onClick={calculateDiagnosis}
-              disabled={selectedSymptoms.length === 0}
-              className="w-full bg-purple-600 text-white py-3 px-4 rounded-xl font-semibold disabled:opacity-50 disabled:cursor-not-allowed hover:bg-purple-700 transition-colors flex items-center justify-center"
-            >
-              <Target className="mr-2" size={20} />
-              Analizar Síntomas ({selectedSymptoms.length})
-            </button>
+            <div className="mt-8 flex justify-between">
+              <button
+                onClick={() => setStep(1)}
+                className="bg-gray-500 text-white px-6 py-2 rounded-lg hover:bg-gray-600 transition-colors"
+              >
+                Volver a Síntomas
+              </button>
+              <button
+                onClick={submitDiagnosis}
+                disabled={!selectedDiagnosis}
+                className="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                Finalizar Diagnóstico
+              </button>
+            </div>
           </div>
+        )}
 
-          {/* Resultados */}
-          <div className="bg-white rounded-xl shadow-lg p-6">
-            <h2 className="text-xl font-semibold mb-4">Hipótesis Diagnósticas</h2>
-            
-            {!showResults ? (
-              <div className="text-center py-12 text-gray-500">
-                <Brain size={48} className="mx-auto mb-4 opacity-50" />
-                <p>Selecciona síntomas y pulsa "Analizar" para ver las hipótesis diagnósticas.</p>
+        {/* Step 3: Results */}
+        {step === 3 && results && (
+          <div className="space-y-6">
+            {/* Score Card */}
+            <div className="bg-white rounded-xl shadow-lg p-6 text-center">
+              <Award className={`mx-auto mb-4 ${getScoreColor(results.total)}`} size={48} />
+              <h2 className="text-2xl font-bold mb-2">Puntuación Final</h2>
+              <div className={`text-4xl font-bold mb-2 ${getScoreColor(results.total)}`}>
+                {results.total}/100
               </div>
-            ) : results.length === 0 ? (
-              <div className="text-center py-8 text-gray-500">
-                <p>No se encontraron coincidencias significativas con los síntomas seleccionados.</p>
-                <p className="text-sm mt-2">Intenta seleccionar más síntomas específicos.</p>
-              </div>
-            ) : (
-              <div className="space-y-3">
-                {results.map((result, index) => (
-                  <div 
-                    key={result.disorder}
-                    className={`p-4 rounded-lg border-2 ${
-                      index === 0 ? 'border-purple-500 bg-purple-50' : 'border-gray-200'
-                    }`}
-                  >
-                    <div className="flex justify-between items-start mb-2">
-                      <div>
-                        <h3 className="font-semibold text-gray-800">{result.disorder}</h3>
-                        <p className="text-sm text-gray-600">{result.code}</p>
-                      </div>
-                      <div className={`px-3 py-1 rounded-full text-sm font-medium ${getConfidenceColor(result.confidence)}`}>
-                        {result.confidence}% • {getConfidenceLabel(result.confidence)}
-                      </div>
-                    </div>
-                    <div className="text-sm text-gray-600">
-                      Coincidencias: {result.matchedSymptoms}/{result.totalSymptoms} criterios
-                    </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
-                      <div
-                        className="bg-purple-600 h-2 rounded-full transition-all duration-500"
-                        style={{ width: `${result.confidence}%` }}
-                      ></div>
-                    </div>
-                  </div>
-                ))}
-                
-                {/* Disclaimer */}
-                <div className="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
-                  <p className="text-sm text-yellow-800">
-                    <strong>Nota:</strong> Esta herramienta es solo para entrenamiento. 
-                    Los resultados no constituyen un diagnóstico médico real y deben ser 
-                    validados por un profesional cualificado.
-                  </p>
+              <p className={`text-lg ${getScoreColor(results.total)}`}>
+                {getScoreMessage(results.total)}
+              </p>
+            </div>
+
+            {/* Detailed Breakdown */}
+            <div className="bg-white rounded-xl shadow-lg p-6">
+              <h3 className="text-xl font-semibold mb-4">Desglose de Puntuación</h3>
+              <div className="space-y-4">
+                <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                  <span>Identificación de Síntomas ({results.breakdown.symptomMatches}/{results.breakdown.totalSymptoms})</span>
+                  <span className="font-bold">{results.breakdown.symptoms}/40 pts</span>
+                </div>
+                <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                  <span>Precisión Diagnóstica</span>
+                  <span className="font-bold">{results.breakdown.diagnosis}/50 pts</span>
+                </div>
+                <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                  <span>Nivel de Confianza</span>
+                  <span className="font-bold">{results.breakdown.confidence}/10 pts</span>
                 </div>
               </div>
-            )}
-          </div>
-        </div>
+            </div>
 
-        {/* Botones de Acción */}
-        <div className="flex justify-center space-x-4 mt-8">
-          <button
-            onClick={() => navigate(`/case/${id}`)}
-            className="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
-          >
-            Nueva Sesión
-          </button>
-          <button
-            onClick={() => navigate('/')}
-            className="bg-gray-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-700 transition-colors"
-          >
-            Finalizar Caso
-          </button>
-        </div>
+            {/* Comparison */}
+            <div className="bg-white rounded-xl shadow-lg p-6">
+              <h3 className="text-xl font-semibold mb-4">Comparación</h3>
+              <div className="grid md:grid-cols-2 gap-4">
+                <div>
+                  <h4 className="font-medium text-gray-700 mb-2">Tu Diagnóstico:</h4>
+                  <p className="text-lg">{selectedDiagnosis}</p>
+                </div>
+                <div>
+                  <h4 className="font-medium text-gray-700 mb-2">Diagnóstico Correcto:</h4>
+                  <p className="text-lg text-green-600 font-medium">{caseData.disorder}</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Actions */}
+            <div className="flex space-x-4">
+              <button
+                onClick={() => navigate('/')}
+                className="flex-1 bg-gray-600 text-white py-3 px-4 rounded-lg hover:bg-gray-700 transition-colors"
+              >
+                Volver al Inicio
+              </button>
+              <button
+                onClick={() => navigate('/mode-selection')}
+                className="flex-1 bg-purple-600 text-white py-3 px-4 rounded-lg hover:bg-purple-700 transition-colors"
+              >
+                Nuevo Caso
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

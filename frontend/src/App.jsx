@@ -6,6 +6,7 @@ import Achievements from './screens/Achievements'
 import ConsultationRoom from './screens/ConsultationRoom'
 import PostGame from './screens/PostGame'
 import DiagnosticTool from './screens/DiagnosticTool'
+import HistoricalCases from './screens/HistoricalCases'
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
           <Route path="/mode-selection" element={<ModeSelection />} />
           <Route path="/active-cases" element={<ActiveCases />} />
           <Route path="/achievements" element={<Achievements />} />
+          <Route path="/historical-cases" element={<HistoricalCases />} />
           <Route path="/case/:id" element={<ConsultationRoom />} />
           <Route path="/post/:id" element={<PostGame />} />
           <Route path="/diagnostic/:id" element={<DiagnosticTool />} />

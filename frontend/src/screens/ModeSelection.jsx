@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Zap, Brain } from 'lucide-react';
+import { ArrowLeft, Zap, Brain, Users, Scroll } from 'lucide-react';
 
 export default function ModeSelection() {
   const navigate = useNavigate();
@@ -35,10 +35,30 @@ export default function ModeSelection() {
               <div>
                 <h3 className="text-lg font-semibold">Modo Entrenamiento</h3>
                 <p className="text-gray-600 text-sm">
-                  Casos básicos para practicar. Sin comorbilidades.
+                  Casos básicos simples. Pacientes muy colaborativos.
                 </p>
                 <p className="text-green-600 text-xs font-medium mt-1">
-                  4 preguntas • 1-2 sesiones
+                  4 preguntas • Diagnósticos claros • Sin comorbilidades
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            onClick={() => startCase('normal')}
+            className="bg-white p-6 rounded-xl shadow-lg cursor-pointer hover:shadow-xl transition-all border-2 border-transparent hover:border-blue-400"
+          >
+            <div className="flex items-center space-x-4">
+              <div className="p-3 bg-blue-100 rounded-full">
+                <Users className="text-blue-600" size={24} />
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold">Modo Normal</h3>
+                <p className="text-gray-600 text-sm">
+                  Casos estándar. Pacientes abiertos que comparten información.
+                </p>
+                <p className="text-blue-600 text-xs font-medium mt-1">
+                  6 preguntas • Complejidad media • Diagnóstico principal
                 </p>
               </div>
             </div>
@@ -55,10 +75,30 @@ export default function ModeSelection() {
               <div>
                 <h3 className="text-lg font-semibold">Modo Realista</h3>
                 <p className="text-gray-600 text-sm">
-                  Casos complejos con comorbilidades y múltiples sesiones.
+                  Casos complejos. Pacientes reservados que requieren crear vínculo.
                 </p>
                 <p className="text-purple-600 text-xs font-medium mt-1">
-                  Sin límite • Sesiones ilimitadas
+                  Sin límite • Comorbilidades • Necesita rapport
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            onClick={() => navigate('/historical-cases')}
+            className="bg-white p-6 rounded-xl shadow-lg cursor-pointer hover:shadow-xl transition-all border-2 border-transparent hover:border-amber-400"
+          >
+            <div className="flex items-center space-x-4">
+              <div className="p-3 bg-amber-100 rounded-full">
+                <Scroll className="text-amber-600" size={24} />
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold">Casos Históricos</h3>
+                <p className="text-gray-600 text-sm">
+                  Personajes históricos. Descubre su identidad progresivamente.
+                </p>
+                <p className="text-amber-600 text-xs font-medium mt-1">
+                  6 preguntas • Revelación de identidad • Educativo
                 </p>
               </div>
             </div>

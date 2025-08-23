@@ -1,0 +1,194 @@
+{
+  "id": "h001_van_gogh",
+  "realName": "Vincent van Gogh",
+  "hiddenName": "Pintor del siglo XIX",
+  "era": "1800s",
+  "profession": "Artista Post-Impresionista",
+  "nationality": "Holandés",
+  "birthYear": 1853,
+  "deathYear": 1890,
+  
+  "gameplayData": {
+    "difficulty": "medium",
+    "unlockRequirement": "none",
+    "estimatedDuration": "15-20 minutos",
+    "replayable": true,
+    "unlocked": true
+  },
+  
+  "clinicalData": {
+    "initialText": "Las campanas del pueblo me martillan la cabeza, doctor. Pinto para no caer en la locura, pero a veces siento que los colores me gritan desde el lienzo.",
+    "personality": "intense",
+    "primaryDisorder": "F31 - Trastorno Bipolar Tipo I",
+    "secondaryDisorders": ["F10.1 - Trastorno por Uso de Alcohol"],
+    "symptoms": [
+      "episodios hipomaníacos",
+      "depresión severa", 
+      "alcoholismo",
+      "alucinaciones visuales ocasionales",
+      "comportamiento impulsivo",
+      "aislamiento social",
+      "hiperactividad creativa",
+      "pensamientos de muerte"
+    ],
+    "physicalSymptoms": [
+      "insomnio severo",
+      "pérdida de peso",
+      "temblores en las manos",
+      "fatiga extrema",
+      "dolores de cabeza intensos"
+    ]
+  },
+  
+  "conversationFlow": {
+    "revealTriggers": [
+      {
+        "keyword": "pintura",
+        "response": "Pinto porque es lo único que me mantiene... relativamente cuerdo. Los colores son mi lenguaje cuando las palabras fallan.",
+        "revealsIdentity": false
+      },
+      {
+        "keyword": "hermano",
+        "response": "Theo... sin él habría caído hace mucho en la desesperación total. Él me entiende, me apoya, aunque mi arte no se venda.",
+        "revealsIdentity": true,
+        "identityClue": "Su hermano Theo era marchante de arte y su principal apoyo"
+      },
+      {
+        "keyword": "oreja",
+        "response": "Fue un momento de... crisis total. El dolor era insoportable, tanto físico como mental. No recuerdo bien qué pasó.",
+        "revealsIdentity": true,
+        "identityClue": "El famoso incidente de la oreja cortada"
+      },
+      {
+        "keyword": "amarillo",
+        "response": "¡El amarillo! Es el color de la vida, del sol, de la esperanza. Cuando pinto girasoles, siento que capturo la esencia misma de la existencia.",
+        "revealsIdentity": true,
+        "identityClue": "Famoso por sus pinturas de girasoles amarillos"
+      }
+    ],
+    "personalityResponses": {
+      "aggressive": "¡No me comprende nadie! ¡Mi arte, mi dolor, todo lo ven como locura!",
+      "melancholic": "A veces pienso que soy una carga para todos... especialmente para Theo. ¿Servirá de algo mi sufrimiento?",
+      "manic": "¡Tengo tantas visiones! ¡Podría pintar las estrellas girando, el viento en los cipreses! ¡Todo se mueve y vibra con vida!",
+      "withdrawn": "Prefiero estar solo con mis pinceles y mis pensamientos. La gente... la gente no comprende el arte verdadero.",
+      "paranoid": "A veces siento que todos me observan, que hablan de mi locura. Pero mi arte... mi arte es real, ¿verdad?"
+    }
+  },
+  
+  "historicalContext": {
+    "timelineEvents": [
+      "1888: Crisis mental severa en Arles",
+      "1888: Incidente de la oreja cortada",
+      "1889: Ingreso voluntario en Saint-Paul-de-Mausole",
+      "1890: Traslado a Auvers-sur-Oise",
+      "1890: Muerte por herida de bala"
+    ],
+    "culturalContext": "Época post-impresionista, incomprensión del arte moderno, estigma hacia la enfermedad mental",
+    "familyContext": "Dependencia total de su hermano Theo, relación compleja con la familia",
+    "medicalContext": "Sin tratamiento psiquiátrico efectivo, hospitalizaciones por crisis agudas"
+  },
+  
+  "diagnosticClues": {
+    "obviousClues": [
+      "Cambios drásticos de humor",
+      "Episodios de hiperactividad creativa",
+      "Consumo excesivo de alcohol y absenta",
+      "Comportamiento auto-lesivo",
+      "Ideas de muerte recurrentes"
+    ],
+    "subtleClues": [
+      "Menciones a 'visiones' en sus obras",
+      "Patrones de sueño completamente alterados",
+      "Relaciones interpersonales turbulentas",
+      "Periodos de productividad extrema seguidos de colapsos",
+      "Hipersensibilidad a estímulos sensoriales"
+    ],
+    "redHerrings": [
+      "Problemas digestivos (posible intoxicación por pinturas)",
+      "Quejas sobre ruidos (podrían ser síntomas físicos no relacionados)"
+    ]
+  },
+  
+  "scoring": {
+    "keyQuestions": [
+      {
+        "area": "estado_animo",
+        "weight": 30,
+        "keywords": ["humor", "tristeza", "euforia", "depresión", "manía", "episodios"]
+      },
+      {
+        "area": "consumo_sustancias", 
+        "weight": 20,
+        "keywords": ["alcohol", "bebida", "absenta", "beber"]
+      },
+      {
+        "area": "creatividad",
+        "weight": 20,
+        "keywords": ["pintura", "arte", "creatividad", "inspiración", "colores", "visión"]
+      },
+      {
+        "area": "relaciones",
+        "weight": 15,
+        "keywords": ["hermano", "familia", "amigos", "soledad", "theo"]
+      },
+      {
+        "area": "sintomas_fisicos",
+        "weight": 15,
+        "keywords": ["sueño", "dolor", "cabeza", "manos", "temblores", "fatiga"]
+      }
+    ],
+    "bonusPoints": {
+      "identityDiscovery": 15,
+      "historicalAccuracy": 10,
+      "empathicApproach": 5,
+      "creativeFocus": 5
+    }
+  },
+  
+  "educationalContent": {
+    "postCaseInfo": {
+      "biography": "Vincent van Gogh (1853-1890) fue un pintor post-impresionista holandés cuya obra, notable por su belleza áspera, honestidad emocional y color audaz, tuvo una influencia profunda en el arte del siglo XX. Luchó contra la enfermedad mental toda su vida y permaneció pobre y prácticamente desconocido durante su existencia.",
+      "artworks": [
+        "La noche estrellada (1889)",
+        "Los girasoles (serie 1888-1889)",
+        "Autorretrato con oreja vendada (1889)",
+        "Campo de trigo con cipreses (1889)",
+        "La habitación (1888)"
+      ],
+      "modernDiagnosis": "El análisis retrospectivo de historiadores médicos sugiere Trastorno Bipolar Tipo I, posiblemente complicado por intoxicación crónica por plomo de las pinturas y trastorno por uso de alcohol.",
+      "historicalTreatment": "En su época solo existían asilos para 'alienados'. Fue tratado por el Dr. Paul Gachet con hidroterapia y reposo, métodos típicos del siglo XIX.",
+      "modernTreatment": "Hoy podría beneficiarse enormemente de estabilizadores del ánimo (litio, anticonvulsivos), psicoterapia especializada, y programas de rehabilitación para adicciones.",
+      "artisticLegacy": "Su técnica única de pinceladas expresivas y uso del color influyó en movimientos como el Fauvismo y el Expresionismo abstracto."
+    },
+    "learningObjectives": [
+      "Identificar síntomas del Trastorno Bipolar Tipo I",
+      "Reconocer la relación entre creatividad y enfermedad mental",
+      "Comprender el impacto del estigma histórico",
+      "Analizar comorbilidades con trastornos por sustancias",
+      "Evaluar factores de riesgo suicida en pacientes creativos"
+    ],
+    "discussionPoints": [
+      "¿Cómo habría sido diferente su vida con tratamiento moderno?",
+      "La relación entre genialidad artística y enfermedad mental",
+      "El papel del apoyo familiar en trastornos mentales graves",
+      "Estigma social hacia la enfermedad mental en diferentes épocas"
+    ]
+  },
+  
+  "metadata": {
+    "created": "2024-01-15",
+    "lastUpdated": "2024-01-20", 
+    "version": "1.2",
+    "author": "PSYKAT Team",
+    "reviewedBy": "Dr. María González, Psiquiatra",
+    "sources": [
+      "Van Gogh Museum Archive Amsterdam",
+      "Correspondencia completa con Theo van Gogh",
+      "Jamison, K.R. (1993). Touched with Fire: Manicdepressive Illness and the Artistic Temperament",
+      "Blumer, D. (2002). The illness of Vincent van Gogh. American Journal of Psychiatry",
+      "Arnold, W.N. (1988). Vincent van Gogh: Chemicals, crises, and creativity"
+    ],
+    "tags": ["bipolar", "arte", "siglo_xix", "alcoholismo", "creatividad", "suicidio", "post_impresionismo"],
+    "difficulty_justification": "Caso complejo por la presencia de comorbilidades, síntomas atípicos, y la necesidad de separar genialidad artística de psicopatología."
+  }
+}

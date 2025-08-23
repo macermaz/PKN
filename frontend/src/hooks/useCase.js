@@ -288,10 +288,10 @@ export default function useCase(mode = 'entrenamiento', specificDisorder = null)
         setCaseData({
           id: 'fallback_001',
           name: 'Paciente',
-          disorder: 'Ninfomanía - Episodio Grave',
+          disorder: 'Ansiedad generalizada Tras Episodio Grave',
           personality: 'colaborativa',
-          initialText: 'Hola doctor, me siento incomoda, tengo que quitarme la ropa para hablar de esto, pero necesito ayuda.',
-          symptoms: ['intención de seducir al doctor', 'hipersexualidad', 'baja autoestima', 'dificultad en relaciones'],
+          initialText: 'Hola doctor, me ha sucedido algo que me ha marcado mucho. Me siento muy ansioso y no puedo concentrarme.',
+          symptoms: ['ansiedad', 'ansiedad generalizada', 'dificultad para concentrarse'],
           mode,
           backstory: {
             trigger: 'Situación de estrés',
